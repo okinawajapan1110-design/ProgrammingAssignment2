@@ -1,15 +1,38 @@
-## Put comments here that give an overall description of what your
-## functions do
+# Store a matrix and cache its inverse for repeated use.
 
-## Write a short comment describing this function
-
+# Create an object with functions to manage the matrix and its inverse.
 makeCacheMatrix <- function(x = matrix()) {
-
+  inverse <- NULL
+  
+  set <- function(y) {
+    x <<- y
+    inverse <<- NULL
+  }
+  
+  get <- function() x
+  
+  setinverse <- function(value) {
+    inverse <<- value
+  }
+  
+  getinverse <- function() inverse
+  
+  list(set = set,
+       get = get,
+       setinverse = setinverse,
+       getinverse = getinverse)
 }
 
-
-## Write a short comment describing this function
-
+# Return the cached inverse, or calculate and cache it if needed.
 cacheSolve <- function(x, ...) {
-        ## Return a matrix that is the inverse of 'x'
+  inverse <- x$getinverse()
+  
+  if (!is.null(inverse)) {
+    message("getting cached data")
+    return(inverse)
+  }
+  
+  inverse <- solve(x$get(), ...)
+  x$setinverse(inverse)
+  inverse
 }
